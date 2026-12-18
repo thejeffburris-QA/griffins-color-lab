@@ -4,18 +4,27 @@ body {
     background-color: #f5f5f5;
 }
 
+#lab-layout {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr) 160px;
+    gap: 12px;
+}
+
 #dish-container {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
 }
 
 .mixing-dish {
-    width: 200px;
-    height: 200px;
+    width: 100%;
+    max-width: 200px;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
     background-color: white;
     border: 3px solid black;
     border-radius: 50%;
-    margin: 30px auto;
+    margin: 0 auto;
 }
 
 button {
@@ -23,6 +32,28 @@ button {
     padding: 20px;
     margin: 10px;
     cursor: pointer;
+}
+
+#paint-palette {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-content: start;
+}
+
+#paint-palette button {
+    margin: 0;
+    padding: 8px;
+    font-size: 14px;
+    aspect-ratio: 1 / 1;
+}
+
+#paint-palette button[data-color="black"],
+#paint-palette button[data-color="blue"],
+#paint-palette button[data-color="indigo"],
+#paint-palette button[data-color="green"],
+#paint-palette button[data-color="brown"] {
+    color: white;
 }
 
 .selected {

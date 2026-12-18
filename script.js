@@ -1,8 +1,11 @@
+// DOM references
 const templateButtons = document.querySelectorAll("button[data-count]");
 const buttons = document.querySelectorAll("button[data-color]");
 const dishContainer = document.querySelector("#dish-container");
 const dropCounter = document.querySelector("#drop-counter");
 const clearButton = document.querySelector("#clear-selection");
+
+// Paint configuration
 const paintColors = {
     red: "#FF0000",
     orange: "#FFA500",
@@ -19,10 +22,11 @@ const paintColors = {
     grey: "#808080"
 };
 
+// Application state
 let selectedColor = null;
-
 let dishes = [];
 
+// Functions
 function createDishes(count) {
     dishes = [];
     dishContainer.replaceChildren();
@@ -53,9 +57,6 @@ function createDishes(count) {
     }
 }
 
-createDishes(5);
-
-
 function addDrop(selectedColor, selectedDish) {
     if (!selectedDish.ingredients[selectedColor]) {
         selectedDish.ingredients[selectedColor] = 0;
@@ -67,21 +68,23 @@ function addDrop(selectedColor, selectedDish) {
 
 function mixColors(dish) {
     const mixture = [];
+
     for (const color in dish.ingredients) {
         const hex = paintColors[color];
         const drops = dish.ingredients[color];
         const pigment = new spectral.Color(hex);
+
         mixture.push([pigment, drops]);
-
     }
-    
-    return spectral.mix(...mixture).toString();
 
+    return spectral.mix(...mixture).toString();
 }
 
+// Event listeners
 buttons.forEach(function (button) {
-    button.addEventListener("click", function () {
+    button.style.backgroundColor = paintColors[button.dataset.color];
 
+    button.addEventListener("click", function () {
         buttons.forEach(function (paintButton) {
             paintButton.classList.remove("selected");
         });
@@ -95,6 +98,7 @@ clearButton.addEventListener("click", function () {
     buttons.forEach(function (paintButton) {
         paintButton.classList.remove("selected");
     });
+
     selectedColor = null;
 });
 
@@ -102,6 +106,8 @@ templateButtons.forEach(function (button) {
     button.addEventListener("click", function () {
         const count = Number(button.dataset.count);
         createDishes(count);
-
     });
 });
+
+// Initialize application
+createDishes(5);
