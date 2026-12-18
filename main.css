@@ -18,7 +18,7 @@ body {
 
 .mixing-dish {
     width: 100%;
-    max-width: 200px;
+    max-width: min(200px, calc((100dvh - 160px - (var(--dish-rows) - 1) * 12px) / var(--dish-rows)));
     aspect-ratio: 1 / 1;
     box-sizing: border-box;
     background-color: white;

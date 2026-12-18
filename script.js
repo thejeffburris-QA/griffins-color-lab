@@ -31,7 +31,8 @@ function createDishes(count) {
     dishes = [];
     dishContainer.replaceChildren();
     dropCounter.textContent = "Drops added: 0";
-
+    const rows = Math.ceil(count / 5);
+    dishContainer.style.setProperty("--dish-rows", rows);
     for (let i = 0; i < count; i++) {
         let dish = {
             color: "",
