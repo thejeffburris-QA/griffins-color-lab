@@ -4,6 +4,7 @@ const buttons = document.querySelectorAll("button[data-color]");
 const dishContainer = document.querySelector("#dish-container");
 const dropCounter = document.querySelector("#drop-counter");
 const clearButton = document.querySelector("#clear-selection");
+const maxVisualDrops = 10;
 
 // Paint configuration
 const paintColors = {
@@ -45,12 +46,18 @@ function createDishes(count) {
         const dishElement = document.createElement("div");
         dishElement.classList.add("mixing-dish");
         dishContainer.appendChild(dishElement);
+        const paintElement = document.createElement("div");
+        paintElement.classList.add("paint-puddle");
+        dishElement.appendChild(paintElement);
 
         dishElement.addEventListener("click", function () {
             if (selectedColor !== null) {
                 addDrop(selectedColor, dish);
                 dish.color = mixColors(dish);
-                dishElement.style.backgroundColor = dish.color;
+                paintElement.style.backgroundColor = dish.color;
+                const fill = Math.min(dish.drops / maxVisualDrops, 1);
+                const size = Math.sqrt(fill) * 100;
+                paintElement.style.width = size + "%";
                 dropCounter.textContent = "Drops added: " + dish.drops;
                 console.log(structuredClone(dishes));
             }
