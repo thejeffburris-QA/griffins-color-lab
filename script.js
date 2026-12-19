@@ -1,6 +1,9 @@
 
 // DOM references
-const templateButtons = document.querySelectorAll("button[data-template]");
+const templateOptions = document.querySelector("#template-options");
+const templateMenu = document.querySelector("#template-menu");
+const openTemplatesButton = document.querySelector("#open-templates");
+const closeTemplatesButton = document.querySelector("#close-templates");
 const buttons = document.querySelectorAll("button[data-color]");
 const dishContainer = document.querySelector("#dish-container");
 const dropCounter = document.querySelector("#drop-counter");
@@ -30,26 +33,31 @@ const paintColors = {
 // Template configuration
 const dishTemplates = {
     line5: {
+        label: "5 Dishes",
         count: 5,
         columns: 5,
         rows: 1
     },
     grid10: {
+        label: "10 Dishes",
         count: 10,
         columns: 5,
         rows: 2
     },
     grid15: {
+        label: "15 Dishes",
         count: 15,
         columns: 5,
         rows: 3
     },
     grid20: {
+        label: "20 Dishes",
         count: 20,
         columns: 5,
         rows: 4
     },
     diamond5: {
+        label: "Small Diamond",
         count: 5,
         columns: 3,
         rows: 3,
@@ -59,6 +67,78 @@ const dishTemplates = {
             { row: 2, column: 2 },
             { row: 2, column: 3 },
             { row: 3, column: 2 }
+        ]
+    },
+    triangle10: {
+        label: "Triangle",
+        count: 10,
+        columns: 8,
+        rows: 4,
+        columnSpan: 2,
+        positions: [
+            { row: 1, column: 4 },
+
+            { row: 2, column: 3 },
+            { row: 2, column: 5 },
+
+            { row: 3, column: 2 },
+            { row: 3, column: 4 },
+            { row: 3, column: 6 },
+
+            { row: 4, column: 1 },
+            { row: 4, column: 3 },
+            { row: 4, column: 5 },
+            { row: 4, column: 7 }
+        ]
+    },
+
+    honeycomb10: {
+        label: "Honeycomb",
+        count: 10,
+        columns: 8,
+        rows: 3,
+        columnSpan: 2,
+        positions: [
+            { row: 1, column: 2 },
+            { row: 1, column: 4 },
+            { row: 1, column: 6 },
+
+            { row: 2, column: 1 },
+            { row: 2, column: 3 },
+            { row: 2, column: 5 },
+            { row: 2, column: 7 },
+
+            { row: 3, column: 2 },
+            { row: 3, column: 4 },
+            { row: 3, column: 6 },
+
+
+        ]
+    },
+
+    diamond13: {
+        label: "Big Diamond",
+        count: 13,
+        columns: 5,
+        rows: 5,
+        positions: [
+            { row: 1, column: 3 },
+
+            { row: 2, column: 2 },
+            { row: 2, column: 3 },
+            { row: 2, column: 4 },
+
+            { row: 3, column: 1 },
+            { row: 3, column: 2 },
+            { row: 3, column: 3 },
+            { row: 3, column: 4 },
+            { row: 3, column: 5 },
+
+            { row: 4, column: 2 },
+            { row: 4, column: 3 },
+            { row: 4, column: 4 },
+
+            { row: 5, column: 3 },
         ]
     }
 };
@@ -79,6 +159,7 @@ function createDishes(templateName) {
 
     dishContainer.style.setProperty("--dish-rows", template.rows);
     dishContainer.style.setProperty("--dish-columns", template.columns);
+    dishContainer.style.setProperty("--dish-span", template.columnSpan ?? 1);
 
     for (let i = 0; i < template.count; i++) {
         let dish = {
@@ -95,7 +176,7 @@ function createDishes(templateName) {
             const position = template.positions[i];
 
             dishElement.style.gridRow = position.row;
-            dishElement.style.gridColumn = position.column;
+            dishElement.style.gridColumn = `${position.column} / span ${template.columnSpan ?? 1}`;
         }
         dishContainer.appendChild(dishElement);
 
@@ -153,6 +234,54 @@ function mixColors(dish) {
     return spectral.mix(...mixture).toString();
 }
 
+function createTemplatePreview(template) {
+    const preview = document.createElement("span");
+    preview.classList.add("template-preview");
+    preview.setAttribute("aria-hidden", "true");
+
+    preview.style.setProperty("--preview-columns", template.columns);
+    preview.style.setProperty("--preview-span", template.columnSpan ?? 1);
+
+    for (let i = 0; i < template.count; i++) {
+        const previewDish = document.createElement("span");
+        previewDish.classList.add("preview-dish");
+
+        if (template.positions) {
+            const position = template.positions[i];
+
+            previewDish.style.gridRow = position.row;
+            previewDish.style.gridColumn = `${position.column} / span ${template.columnSpan ?? 1}`;
+        }
+
+        preview.appendChild(previewDish);
+    }
+
+    return preview;
+}
+function createTemplateButtons() {
+    templateOptions.replaceChildren();
+
+    for (const templateName in dishTemplates) {
+        const template = dishTemplates[templateName];
+
+        const button = document.createElement("button");
+        button.dataset.template = templateName;
+        const preview = createTemplatePreview(template);
+        button.appendChild(preview);
+
+        const label = document.createElement("span");
+        label.textContent = template.label;
+        button.appendChild(label);
+
+        button.addEventListener("click", function () {
+            createDishes(templateName);
+            templateMenu.close();
+        });
+
+        templateOptions.appendChild(button);
+    }
+}
+
 // Event listeners
 buttons.forEach(function (button) {
     button.style.backgroundColor = paintColors[button.dataset.color];
@@ -186,16 +315,20 @@ clearButton.addEventListener("click", function () {
     selectedPaint.style.backgroundColor = "";
 });
 
-templateButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-        createDishes(button.dataset.template);
-    });
-});
 
 resetButton.addEventListener("click", function () {
     createDishes(currentTemplate);
     clearButton.click();
 });
 
+openTemplatesButton.addEventListener("click", function () {
+    templateMenu.showModal();
+});
+
+closeTemplatesButton.addEventListener("click", function () {
+    templateMenu.close();
+});
+
 // Initialize application
+createTemplateButtons();
 createDishes(currentTemplate);

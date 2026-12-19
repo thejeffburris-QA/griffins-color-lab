@@ -15,18 +15,18 @@
     <p>Let's play with colors!</p>
     <div id="lab-layout">
         <div id="toolbar">
-            <button data-template="line5">5 Dishes</button>
-            <button data-template="grid10">10 Dishes</button>
-            <button data-template="grid15">15 Dishes</button>
-            <button data-template="grid20">20 Dishes</button>
-            <button data-template="diamond5">Diamond</button>
+            <button id="open-templates">Choose Layout</button>
         </div>
         <div id="workspace">
             <div id="dish-container"></div>
             <p id="drop-counter">Drops added: 0</p>
         </div>
         <div id="paint-station">
-            <div id="selected-paint"></div>
+            <div id="paint-brush">
+                <div id="selected-paint"></div>
+                <div class="brush-ferrule"></div>
+                <div class="brush-handle"></div>
+            </div>
 
             <div id="paint-palette">
                 <button data-color="red">Red</button>
@@ -38,6 +38,13 @@
             </div>
         </div>
     </div>
+    <dialog id="template-menu">
+        <h2>Choose a Layout</h2>
+
+        <div id="template-options"></div>
+
+        <button id="close-templates">Cancel</button>
+    </dialog>
     <footer>
         <button id="reset-lab">Back to the Beginning</button>
     </footer>
