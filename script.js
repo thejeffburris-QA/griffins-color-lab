@@ -1,21 +1,22 @@
 
 // DOM references
-const templateButtons = document.querySelectorAll("button[data-count]");
+const templateButtons = document.querySelectorAll("button[data-template]");
 const buttons = document.querySelectorAll("button[data-color]");
 const dishContainer = document.querySelector("#dish-container");
 const dropCounter = document.querySelector("#drop-counter");
 const clearButton = document.querySelector("#clear-selection");
 const selectedPaint = document.querySelector("#selected-paint");
+const resetButton = document.querySelector("#reset-lab");
 
 // Paint configuration
 const maxVisualDrops = 10;
 
 const paintColors = {
-    red: "#FF0000",
+    red: "#FF0040",
     orange: "#FFA500",
     yellow: "#FFFF00",
     green: "#008000",
-    blue: "#0000FF",
+    blue: "#007FFF",
     indigo: "#4B0082",
     violet: "#EE82EE",
     cyan: "#00FFFF",
@@ -26,20 +27,60 @@ const paintColors = {
     grey: "#808080"
 };
 
+// Template configuration
+const dishTemplates = {
+    line5: {
+        count: 5,
+        columns: 5,
+        rows: 1
+    },
+    grid10: {
+        count: 10,
+        columns: 5,
+        rows: 2
+    },
+    grid15: {
+        count: 15,
+        columns: 5,
+        rows: 3
+    },
+    grid20: {
+        count: 20,
+        columns: 5,
+        rows: 4
+    },
+    diamond5: {
+        count: 5,
+        columns: 3,
+        rows: 3,
+        positions: [
+            { row: 1, column: 2 },
+            { row: 2, column: 1 },
+            { row: 2, column: 2 },
+            { row: 2, column: 3 },
+            { row: 3, column: 2 }
+        ]
+    }
+};
+
 // Application state
 let selectedColor = null;
 let dishes = [];
+let currentTemplate = "line5";
 
 // Functions
-function createDishes(count) {
+function createDishes(templateName) {
+    const template = dishTemplates[templateName];
+    currentTemplate = templateName;
+
     dishes = [];
     dishContainer.replaceChildren();
     dropCounter.textContent = "Drops added: 0";
 
-    const rows = Math.ceil(count / 5);
-    dishContainer.style.setProperty("--dish-rows", rows);
+    dishContainer.style.setProperty("--dish-rows", template.rows);
+    dishContainer.style.setProperty("--dish-columns", template.columns);
 
-    for (let i = 0; i < count; i++) {
+    for (let i = 0; i < template.count; i++) {
         let dish = {
             color: "",
             drops: 0,
@@ -50,6 +91,12 @@ function createDishes(count) {
 
         const dishElement = document.createElement("div");
         dishElement.classList.add("mixing-dish");
+        if (template.positions) {
+            const position = template.positions[i];
+
+            dishElement.style.gridRow = position.row;
+            dishElement.style.gridColumn = position.column;
+        }
         dishContainer.appendChild(dishElement);
 
         const paintElement = document.createElement("div");
@@ -69,7 +116,7 @@ function createDishes(count) {
                 paintElement.style.width = size + "%";
                 dropCounter.textContent = "Drops added: " + dish.drops;
 
-                                console.log(structuredClone(dishes));
+                console.log(structuredClone(dishes));
             } else if (dish.drops > 0) {
                 selectedColor = structuredClone(dish);
                 selectedPaint.style.backgroundColor = selectedColor.color;
@@ -141,10 +188,14 @@ clearButton.addEventListener("click", function () {
 
 templateButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-        const count = Number(button.dataset.count);
-        createDishes(count);
+        createDishes(button.dataset.template);
     });
 });
 
+resetButton.addEventListener("click", function () {
+    createDishes(currentTemplate);
+    clearButton.click();
+});
+
 // Initialize application
-createDishes(5);
+createDishes(currentTemplate);
