@@ -1,12 +1,15 @@
+
 // DOM references
 const templateButtons = document.querySelectorAll("button[data-count]");
 const buttons = document.querySelectorAll("button[data-color]");
 const dishContainer = document.querySelector("#dish-container");
 const dropCounter = document.querySelector("#drop-counter");
 const clearButton = document.querySelector("#clear-selection");
-const maxVisualDrops = 10;
+const selectedPaint = document.querySelector("#selected-paint");
 
 // Paint configuration
+const maxVisualDrops = 10;
+
 const paintColors = {
     red: "#FF0000",
     orange: "#FFA500",
@@ -32,8 +35,10 @@ function createDishes(count) {
     dishes = [];
     dishContainer.replaceChildren();
     dropCounter.textContent = "Drops added: 0";
+
     const rows = Math.ceil(count / 5);
     dishContainer.style.setProperty("--dish-rows", rows);
+
     for (let i = 0; i < count; i++) {
         let dish = {
             color: "",
@@ -46,6 +51,7 @@ function createDishes(count) {
         const dishElement = document.createElement("div");
         dishElement.classList.add("mixing-dish");
         dishContainer.appendChild(dishElement);
+
         const paintElement = document.createElement("div");
         paintElement.classList.add("paint-puddle");
         dishElement.appendChild(paintElement);
@@ -54,23 +60,35 @@ function createDishes(count) {
             if (selectedColor !== null) {
                 addDrop(selectedColor, dish);
                 dish.color = mixColors(dish);
+
                 paintElement.style.backgroundColor = dish.color;
+
                 const fill = Math.min(dish.drops / maxVisualDrops, 1);
                 const size = Math.sqrt(fill) * 100;
+
                 paintElement.style.width = size + "%";
                 dropCounter.textContent = "Drops added: " + dish.drops;
-                console.log(structuredClone(dishes));
+
+                                console.log(structuredClone(dishes));
+            } else if (dish.drops > 0) {
+                selectedColor = structuredClone(dish);
+                selectedPaint.style.backgroundColor = selectedColor.color;
             }
         });
     }
 }
 
-function addDrop(selectedColor, selectedDish) {
-    if (!selectedDish.ingredients[selectedColor]) {
-        selectedDish.ingredients[selectedColor] = 0;
+function addDrop(paint, selectedDish) {
+    for (const color in paint.ingredients) {
+        const amount = paint.ingredients[color] / paint.drops;
+
+        if (!selectedDish.ingredients[color]) {
+            selectedDish.ingredients[color] = 0;
+        }
+
+        selectedDish.ingredients[color] += amount;
     }
 
-    selectedDish.ingredients[selectedColor] += 1;
     selectedDish.drops += 1;
 }
 
@@ -97,7 +115,17 @@ buttons.forEach(function (button) {
             paintButton.classList.remove("selected");
         });
 
-        selectedColor = button.dataset.color;
+        const color = button.dataset.color;
+
+        selectedColor = {
+            color: paintColors[color],
+            drops: 1,
+            ingredients: {
+                [color]: 1
+            }
+        };
+
+        selectedPaint.style.backgroundColor = selectedColor.color;
         button.classList.add("selected");
     });
 });
@@ -108,6 +136,7 @@ clearButton.addEventListener("click", function () {
     });
 
     selectedColor = null;
+    selectedPaint.style.backgroundColor = "";
 });
 
 templateButtons.forEach(function (button) {

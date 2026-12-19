@@ -43,6 +43,15 @@ button {
     cursor: pointer;
 }
 
+#selected-paint {
+    width: 100%;
+    height: 50px;
+    margin-bottom: 12px;
+    border: 2px dashed #ccc;
+    border-radius: 50% 40% 45% 35%;
+    box-sizing: border-box;
+}
+
 #paint-palette {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
