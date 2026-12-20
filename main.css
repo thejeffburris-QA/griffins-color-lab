@@ -54,41 +54,120 @@ button {
     cursor: pointer;
 }
 
-#paint-brush {
-    display: flex;
-    align-items: center;
+#pipette {
+    display: block;
     width: 100%;
-    height: 50px;
+    height: 84px;
     margin-bottom: 12px;
 }
 
-#selected-paint {
-    flex: 0 0 38%;
-    height: 36px;
-    background-color: #D5D5D5;
-    border: 2px solid #555;
-    border-right: 0;
-    border-radius: 80% 10% 10% 80% / 50% 10% 10% 50%;
-    box-sizing: border-box;
+.pipette-glass {
+    fill: #E7F4FA;
+    stroke: #61717A;
+    stroke-width: 2;
 }
 
-.brush-ferrule {
-    flex: 0 0 18%;
-    height: 36px;
-    background: linear-gradient(#DDD, #999, #DDD);
-    border: 2px solid #777;
-    border-radius: 3px;
-    box-sizing: border-box;
+.pipette-bulb {
+    fill: #343B40;
+    stroke: #222;
+    stroke-width: 2;
 }
 
-.brush-handle {
-    flex: 1;
-    height: 16px;
-    background-color: #B98553;
-    border: 2px solid #795334;
-    border-left: 0;
-    border-radius: 0 20px 20px 0;
-    box-sizing: border-box;
+.pipette-highlight {
+    fill: none;
+    stroke: white;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.bulb-highlight {
+    fill: none;
+    stroke: #697379;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+#selected-paint,
+
+/* Paint beakers */
+.paint-beaker {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.beaker-glass {
+    fill: #E7F4FA;
+    fill-opacity: 0.7;
+    stroke: #61717A;
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.beaker-liquid {
+    fill: var(--paint-color);
+    stroke: #61717A;
+    stroke-width: 1;
+}
+
+.beaker-markings {
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+button[data-color="yellow"] .beaker-markings,
+button[data-color="white"] .beaker-markings {
+    stroke: #61717A;
+}
+
+.beaker-highlight {
+    fill: none;
+    stroke: white;
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0.65;
+}
+
+.beaker-rim {
+    fill: none;
+    stroke: #61717A;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+/* Rinse cup */
+.rinse-cup {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.rinse-water {
+    fill: #A8E4F7;
+    stroke: #65BBD8;
+    stroke-width: 1;
+}
+
+.rinse-bubble {
+    fill: #FFFFFF;
+    fill-opacity: 0.5;
+    stroke: #FFFFFF;
+    stroke-width: 1.5;
+}
+
+.rinse-sparkle {
+    fill: #FFD966;
+    stroke: #D6A92E;
+    stroke-width: 1;
+    stroke-linejoin: round;
+}
+
+#pipette-drop {
+    visibility: hidden;
+    stroke: #61717A;
+    stroke-width: 1.5;
 }
 
 #paint-palette {
@@ -99,10 +178,17 @@ button {
 }
 
 #paint-palette button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin: 0;
-    padding: 8px;
+    padding: 4px;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 12px;
     font-size: 14px;
     aspect-ratio: 1 / 1;
+    cursor: pointer;
 }
 
 #paint-palette button[data-color="black"],
@@ -113,9 +199,9 @@ button {
     color: white;
 }
 
-.selected {
-    outline: 3px solid black;
-    outline-offset: 4px;
+#paint-palette button.selected {
+    background-color: #DCEEFF;
+    border-color: #5998D6;
 }
 
 footer {

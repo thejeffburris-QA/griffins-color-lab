@@ -10,9 +10,12 @@ const dropCounter = document.querySelector("#drop-counter");
 const clearButton = document.querySelector("#clear-selection");
 const selectedPaint = document.querySelector("#selected-paint");
 const resetButton = document.querySelector("#reset-lab");
+const pipette = document.querySelector("#pipette");
+const pipetteDrop = document.querySelector("#pipette-drop");
+const beakerTemplate = document.querySelector("#beaker-template");
 
 // Paint configuration
-const maxVisualDrops = 10;
+const maxVisualDrops = 2;
 
 const paintColors = {
     red: "#FF0040",
@@ -200,7 +203,7 @@ function createDishes(templateName) {
                 console.log(structuredClone(dishes));
             } else if (dish.drops > 0) {
                 selectedColor = structuredClone(dish);
-                selectedPaint.style.backgroundColor = selectedColor.color;
+                updatePipette();
             }
         });
     }
@@ -282,11 +285,33 @@ function createTemplateButtons() {
     }
 }
 
+function updatePipette() {
+    const hasPaint = selectedColor !== null;
+    const color = hasPaint ? selectedColor.color : "";
+
+    selectedPaint.style.fill = color;
+    pipetteDrop.style.fill = color;
+
+    selectedPaint.style.visibility = hasPaint ? "visible" : "hidden";
+    pipetteDrop.style.visibility = hasPaint ? "visible" : "hidden";
+
+    pipette.setAttribute(
+        "aria-label",
+        hasPaint ? "Selected paint: " + color : "No paint selected"
+    );
+}
+
 // Event listeners
 buttons.forEach(function (button) {
-    button.style.backgroundColor = paintColors[button.dataset.color];
+    const color = button.dataset.color;
+    const beaker = beakerTemplate.content.cloneNode(true);
+
+    button.style.setProperty("--paint-color", paintColors[color]);
+    button.setAttribute("aria-label", button.textContent.trim());
+    button.replaceChildren(beaker);
 
     button.addEventListener("click", function () {
+
         buttons.forEach(function (paintButton) {
             paintButton.classList.remove("selected");
         });
@@ -301,7 +326,7 @@ buttons.forEach(function (button) {
             }
         };
 
-        selectedPaint.style.backgroundColor = selectedColor.color;
+        updatePipette();
         button.classList.add("selected");
     });
 });
@@ -312,7 +337,7 @@ clearButton.addEventListener("click", function () {
     });
 
     selectedColor = null;
-    selectedPaint.style.backgroundColor = "";
+    updatePipette();
 });
 
 
