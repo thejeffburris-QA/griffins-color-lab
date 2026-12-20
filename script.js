@@ -33,32 +33,47 @@ const paintColors = {
     grey: "#808080"
 };
 
+const rainbowColors = [
+    "#FF0040", // Red
+    "#FF8500", // Orange
+    "#FFD700", // Yellow
+    "#24B844", // Green
+    "#007FFF", // Blue
+    "#9932CC", // Purple
+    "#FF69B4", // Pink
+    "#7F5544"  // Brown
+];
+
 // Template configuration
 const dishTemplates = {
-    line5: {
-        label: "5 Dishes",
-        count: 5,
-        columns: 5,
-        rows: 1
-    },
-    grid10: {
-        label: "10 Dishes",
-        count: 10,
-        columns: 5,
-        rows: 2
-    },
     grid15: {
         label: "15 Dishes",
         count: 15,
         columns: 5,
         rows: 3
     },
+
+    grid16: {
+        label: "16 Dishes",
+        count: 16,
+        columns: 4,
+        rows: 4
+    },
+
     grid20: {
         label: "20 Dishes",
         count: 20,
         columns: 5,
         rows: 4
     },
+
+    grid25: {
+        label: "25 Dishes",
+        count: 25,
+        columns: 5,
+        rows: 5
+    },
+
     diamond5: {
         label: "Small Diamond",
         count: 5,
@@ -66,12 +81,15 @@ const dishTemplates = {
         rows: 3,
         positions: [
             { row: 1, column: 2 },
+
             { row: 2, column: 1 },
             { row: 2, column: 2 },
             { row: 2, column: 3 },
+
             { row: 3, column: 2 }
         ]
     },
+
     triangle10: {
         label: "Triangle",
         count: 10,
@@ -113,9 +131,7 @@ const dishTemplates = {
 
             { row: 3, column: 2 },
             { row: 3, column: 4 },
-            { row: 3, column: 6 },
-
-
+            { row: 3, column: 6 }
         ]
     },
 
@@ -141,7 +157,7 @@ const dishTemplates = {
             { row: 4, column: 3 },
             { row: 4, column: 4 },
 
-            { row: 5, column: 3 },
+            { row: 5, column: 3 }
         ]
     },
 
@@ -166,8 +182,7 @@ const dishTemplates = {
             { row: 3, column: 3 },
             { row: 3, column: 4 },
 
-            { row: 4, column: 3 },
-
+            { row: 4, column: 3 }
         ]
     }
 };
@@ -175,7 +190,7 @@ const dishTemplates = {
 // Application state
 let selectedColor = null;
 let dishes = [];
-let currentTemplate = "line5";
+let currentTemplate = "honeycomb10";
 
 // Functions
 function createDishes(templateName) {
@@ -330,6 +345,27 @@ function updatePipette() {
     );
 }
 
+function createRainbowTitle() {
+    const title = document.querySelector(".rainbow-title");
+    const letters = title.textContent;
+    let colorIndex = 0;
+
+    title.replaceChildren();
+
+    for (const letter of letters) {
+        const span = document.createElement("span");
+
+        span.textContent = letter;
+
+        if (letter !== " ") {
+            span.style.color = rainbowColors[colorIndex];
+            colorIndex++;
+        }
+
+        title.appendChild(span);
+    }
+}
+
 // Event listeners
 buttons.forEach(function (button) {
     const color = button.dataset.color;
@@ -393,5 +429,7 @@ closeTemplatesButton.addEventListener("click", function () {
 });
 
 // Initialize application
+createRainbowTitle();
 createTemplateButtons();
 createDishes(currentTemplate);
+updatePipette();

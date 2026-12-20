@@ -29,11 +29,34 @@ button {
     cursor: pointer;
 }
 
+/* Laboratory title */
+#lab-title {
+    font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+    font-size: 40px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 12px 0;
+    color: #243B53;
+}
+
+.rainbow-title span {
+    -webkit-text-stroke: 1px #243B53;
+    paint-order: stroke fill;
+    text-shadow: 0 2px 2px #00000020;
+}
+
 /* Laboratory layout */
 #lab-layout {
     display: grid;
     grid-template-columns: 140px minmax(0, 1fr) 160px;
     gap: 12px;
+    flex-grow: 1;
+}
+
+#workspace {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 /* Toolbar */
