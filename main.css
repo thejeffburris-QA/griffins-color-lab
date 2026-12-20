@@ -2,7 +2,18 @@
 body {
     font-family: Arial, Helvetica, sans-serif;
     text-align: center;
-    background-color: #f5f5f5;
+    background-color: #EAF4FA;
+    background-image:
+        linear-gradient(#A3C9DD30 1px, transparent 1px),
+        linear-gradient(90deg, #A3C9DD30 1px, transparent 1px),
+        linear-gradient(135deg, #F3FAFF, #DCEEF7);
+
+    background-size:
+        32px 32px,
+        32px 32px,
+        100% 100%;
+
+    color: #243B53;
     margin: 0;
     padding: 8px;
     box-sizing: border-box;
@@ -27,11 +38,38 @@ button {
 
 /* Toolbar */
 #toolbar button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
     width: 100%;
-    font-size: 20px;
     padding: 12px 8px;
-    margin: 0 0 12px;
+    margin: 0;
     box-sizing: border-box;
+
+    font-size: 18px;
+    font-weight: bold;
+    color: #243B53;
+
+    background: linear-gradient(
+        to bottom,
+        #F8FCFF,
+        #DCEEFF
+    );
+
+    border: 2px solid #61717A;
+    border-radius: 20px;
+
+    box-shadow:
+        inset 0 3px 4px #FFFFFF90,
+        inset 0 -3px 4px #5998D630,
+        0 3px 5px #00000020;
+}
+
+#toolbar button:active {
+    transform: translateY(2px);
 }
 
 /* Mixing dishes */
@@ -46,16 +84,34 @@ button {
 }
 
 .mixing-dish {
+    position: relative;
     width: 100%;
     max-width: var(--dish-size);
     aspect-ratio: 1 / 1;
     box-sizing: border-box;
-    background-color: white;
-    border: 3px solid black;
+    background-color: #E7F4FA;
+    border: 3px solid #61717A;
     border-radius: 50%;
     margin: 0 auto;
     display: grid;
     place-items: center;
+    overflow: hidden;
+
+    box-shadow:
+        inset 3px 3px 8px #00000020,
+        inset -3px -3px 8px #FFFFFF90,
+        2px 4px 6px #00000020;
+}
+
+.mixing-dish::after {
+    content: "";
+    position: absolute;
+    inset: 3%;
+    border-radius: 50%;
+    border: 2px solid #FFFFFF80;
+    border-bottom-color: #61717A30;
+    border-right-color: #61717A30;
+    pointer-events: none;
 }
 
 .paint-puddle {
@@ -216,13 +272,30 @@ button[data-color="white"] .beaker-markings {
     width: min(540px, calc(100% - 32px));
     max-height: calc(100dvh - 32px);
     padding: 20px;
-    border: 2px solid #555;
-    border-radius: 12px;
     box-sizing: border-box;
+
+    background: linear-gradient(
+        135deg,
+        #F3FAFF,
+        #DCEEF7
+    );
+
+    color: #243B53;
+    border: 2px solid #61717A;
+    border-radius: 24px;
+
+    box-shadow:
+        inset 0 3px 6px #FFFFFF90,
+        0 8px 24px #00000030;
 }
 
 #template-menu h2 {
     margin: 0 0 16px;
+}
+
+#template-menu::backdrop {
+    background-color: #243B5360;
+    backdrop-filter: blur(3px);
 }
 
 #template-options {
@@ -235,16 +308,41 @@ button[data-color="white"] .beaker-markings {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 8px;
+
     margin: 0;
     padding: 12px 8px;
+
     font-size: 16px;
+    font-weight: bold;
+    color: #243B53;
+
+    background: linear-gradient(
+        to bottom,
+        #FFFFFF,
+        #EAF4FA
+    );
+
+    border: 2px solid #A3BECF;
+    border-radius: 16px;
+
+    box-shadow:
+        inset 0 2px 4px #FFFFFF90,
+        0 2px 4px #00000015;
 }
 
 #close-templates {
     font-size: 18px;
-    padding: 10px 24px;
+    font-weight: bold;
+    color: #243B53;
+    padding: 10px 32px;
     margin: 16px 0 0;
+
+    background-color: #F8FCFF;
+    border: 2px solid #61717A;
+    border-radius: 24px;
+    box-shadow: 0 2px 4px #00000020;
 }
 
 /* Template previews */
@@ -264,10 +362,14 @@ button[data-color="white"] .beaker-markings {
 .preview-dish {
     width: var(--preview-size);
     aspect-ratio: 1 / 1;
-    background-color: white;
-    border: 1px solid #555;
+    background-color: #E7F4FA;
+    border: 1px solid #61717A;
     border-radius: 50%;
     box-sizing: border-box;
+
+    box-shadow:
+        inset 1px 1px 2px #00000020,
+        inset -1px -1px 2px #FFFFFF90;
 }
 
 /* Selection highlighting */
@@ -277,6 +379,12 @@ button[data-color="white"] .beaker-markings {
     border-color: #5998D6;
 }
 
+#template-options button.selected {
+    background: #DCEEFF;
+    border-color: #5998D6;
+    box-shadow: inset 0 0 8px #5998D650;
+}
+
 /* Footer and reset controls */
 footer {
     margin-top: auto;
@@ -284,7 +392,55 @@ footer {
 }
 
 #reset-lab {
+    position: relative;
     font-size: 20px;
-    padding: 12px 24px;
+    font-weight: bold;
+    color: #243B53;
+    padding: 12px 42px;
     margin: 0;
+    border: 2px solid #61717A;
+    border-radius: 28px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 8% 65%,
+            #FFFFFFAA 4px, transparent 5px),
+        radial-gradient(circle at 12% 30%,
+            #FFFFFFAA 2px, transparent 3px),
+        linear-gradient(
+            to bottom,
+            #E7F4FA,
+            #A8E4F7
+        );
+
+    box-shadow:
+        inset 0 3px 4px #FFFFFF90,
+        inset 0 -3px 4px #65BBD850,
+        0 3px 5px #00000020;
+}
+
+#reset-lab::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    transform: translateY(-50%);
+    background-color: #FFD966;
+    clip-path: polygon(
+        50% 0%,
+        62% 38%,
+        100% 50%,
+        62% 62%,
+        50% 100%,
+        38% 62%,
+        0% 50%,
+        38% 38%
+    );
+    pointer-events: none;
+}
+
+#reset-lab:active {
+    transform: translateY(2px);
 }

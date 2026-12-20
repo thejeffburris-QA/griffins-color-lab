@@ -182,6 +182,9 @@ function createDishes(templateName) {
     const template = dishTemplates[templateName];
     currentTemplate = templateName;
 
+    const preview = createTemplatePreview(template);
+    openTemplatesButton.replaceChildren(preview, "Choose Layout");
+
     dishes = [];
     dishContainer.replaceChildren();
     dropCounter.textContent = "Drops added: 0";
