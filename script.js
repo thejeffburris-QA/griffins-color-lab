@@ -143,6 +143,32 @@ const dishTemplates = {
 
             { row: 5, column: 3 },
         ]
+    },
+
+    heart13: {
+        label: "Heart",
+        count: 13,
+        columns: 5,
+        rows: 4,
+        positions: [
+            { row: 1, column: 1 },
+            { row: 1, column: 2 },
+            { row: 1, column: 4 },
+            { row: 1, column: 5 },
+
+            { row: 2, column: 1 },
+            { row: 2, column: 2 },
+            { row: 2, column: 3 },
+            { row: 2, column: 4 },
+            { row: 2, column: 5 },
+
+            { row: 3, column: 2 },
+            { row: 3, column: 3 },
+            { row: 3, column: 4 },
+
+            { row: 4, column: 3 },
+
+        ]
     }
 };
 
@@ -347,6 +373,15 @@ resetButton.addEventListener("click", function () {
 });
 
 openTemplatesButton.addEventListener("click", function () {
+    const templateButtons = templateOptions.querySelectorAll("button");
+
+    templateButtons.forEach(function (button) {
+        const isSelected = button.dataset.template === currentTemplate;
+
+        button.classList.toggle("selected", isSelected);
+        button.setAttribute("aria-pressed", isSelected);
+    });
+
     templateMenu.showModal();
 });
 
