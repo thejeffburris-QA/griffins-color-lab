@@ -87,6 +87,32 @@
 
             <p>Let's play with colors!</p>
         </div>
+        <button id="sound-toggle" aria-label="Sound" aria-pressed="false">
+
+            <svg class="sound-icon" viewBox="0 0 64 64" aria-hidden="true">
+
+                <!-- Speaker -->
+                <path class="speaker-body" d="M8 24
+               H19
+               L33 12
+               V52
+               L19 40
+               H8 Z" />
+
+                <!-- Sound waves -->
+                <g id="sound-waves">
+                    <path d="M40 23 Q49 32 40 41" />
+                    <path d="M47 16 Q63 32 47 48" />
+                </g>
+
+                <!-- Muted indicator -->
+                <g id="sound-muted">
+                    <path d="M42 24 L56 40" />
+                    <path d="M56 24 L42 40" />
+                </g>
+
+            </svg>
+        </button>
     </header>
     <div id="lab-layout">
         <div id="toolbar">

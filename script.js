@@ -13,10 +13,22 @@ const resetButton = document.querySelector("#reset-lab");
 const pipette = document.querySelector("#pipette");
 const pipetteDrop = document.querySelector("#pipette-drop");
 const beakerTemplate = document.querySelector("#beaker-template");
+const soundToggle = document.querySelector("#sound-toggle");
 
 // Sound effects
 const resetSound = new Audio("back-to-the-beginning.mp3");
 resetSound.volume = 0.7;
+
+let soundEnabled = false;
+let audioContext = null;
+
+try {
+    soundEnabled = localStorage.getItem("soundEnabled") === "true";
+} catch (error) {
+    console.warn("Unable to load sound preference:", error);
+}
+
+soundToggle.setAttribute("aria-pressed", soundEnabled);
 
 // Paint configuration
 const maxVisualDrops = 2;
@@ -252,6 +264,7 @@ function createDishes(templateName) {
             } else if (dish.drops > 0) {
                 selectedColor = structuredClone(dish);
                 updatePipette();
+                playPickupSound();
             }
         });
     }
@@ -269,6 +282,8 @@ function addDrop(paint, selectedDish) {
     }
 
     selectedDish.drops += 1;
+    playDropSound();
+
 }
 
 function mixColors(dish) {
@@ -326,6 +341,7 @@ function createTemplateButtons() {
 
         button.addEventListener("click", function () {
             createDishes(templateName);
+            playLayoutSound();
             templateMenu.close();
         });
 
@@ -370,6 +386,83 @@ function createRainbowTitle() {
     }
 }
 
+// Shared sound generator
+function playTone(startPitch, endPitch, peakVolume,
+    pitchDuration, fadeDuration, delay = 0) {
+    if (!soundEnabled) return;
+
+    if (!audioContext) {
+        audioContext = new AudioContext();
+    }
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const volume = audioContext.createGain();
+    const now = audioContext.currentTime + delay;
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(startPitch, now);
+    oscillator.frequency.exponentialRampToValueAtTime(
+        endPitch, now + pitchDuration
+    );
+
+    volume.gain.setValueAtTime(0.001, now);
+    volume.gain.exponentialRampToValueAtTime(
+        peakVolume, now + 0.01
+    );
+    volume.gain.exponentialRampToValueAtTime(
+        0.001, now + fadeDuration
+    );
+
+    oscillator.connect(volume);
+    volume.connect(audioContext.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + fadeDuration + 0.02);
+}
+
+// Paint drop sound
+function playDropSound() {
+    playTone(400, 900, 0.12, 0.08, 0.18);
+}
+
+// Rinse cup sound
+function playRinseSound() {
+    const bubbles = [350, 500, 425];
+
+    bubbles.forEach((frequency, index) => {
+        playTone(
+            frequency,
+            frequency * 1.8,
+            0.08,
+            0.07,
+            0.12,
+            index * 0.1
+        );
+    });
+}
+
+// Paint pickup sound
+function playPickupSound() {
+    playTone(900, 400, 0.12, 0.08, 0.18);
+}
+
+// Beaker selection sound
+function playBeakerSound() {
+    playTone(1200, 1150, 0.05, 0.08, 0.15);
+    playTone(1800, 1750, 0.02, 0.08, 0.10);
+}
+
+// Layout selection sound
+function playLayoutSound() {
+    playTone(500, 280, 0.22, 0.04, 0.14);
+    playTone(900, 500, 0.08, 0.03, 0.10);
+}
+
 // Event listeners
 buttons.forEach(function (button) {
     const color = button.dataset.color;
@@ -397,10 +490,15 @@ buttons.forEach(function (button) {
 
         updatePipette();
         button.classList.add("selected");
+        playBeakerSound();
     });
 });
 
-clearButton.addEventListener("click", function () {
+clearButton.addEventListener("click", function (event) {
+    if (event.isTrusted) {
+        playRinseSound();
+    }
+
     buttons.forEach(function (paintButton) {
         paintButton.classList.remove("selected");
     });
@@ -408,13 +506,31 @@ clearButton.addEventListener("click", function () {
     selectedColor = null;
     updatePipette();
 });
+soundToggle.addEventListener("click", function () {
+    soundEnabled = !soundEnabled;
 
+    soundToggle.setAttribute("aria-pressed", soundEnabled);
+
+    if (!soundEnabled) {
+        resetSound.pause();
+        resetSound.currentTime = 0;
+    }
+
+    try {
+        localStorage.setItem("soundEnabled", soundEnabled);
+    } catch (error) {
+        console.warn("Unable to save sound preference:", error);
+    }
+});
 
 resetButton.addEventListener("click", function () {
-    resetSound.currentTime = 0;
-    resetSound.play().catch(error => {
-        console.warn("Unable to play reset sound:", error);
-    });
+    if (soundEnabled) {
+        resetSound.currentTime = 0;
+        resetSound.play().catch(error => {
+            console.warn("Unable to play reset sound:", error);
+        });
+    }
+
     createDishes(currentTemplate);
     clearButton.click();
 });
