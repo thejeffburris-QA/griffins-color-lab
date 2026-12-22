@@ -14,6 +14,10 @@ const pipette = document.querySelector("#pipette");
 const pipetteDrop = document.querySelector("#pipette-drop");
 const beakerTemplate = document.querySelector("#beaker-template");
 
+// Sound effects
+const resetSound = new Audio("back-to-the-beginning.mp3");
+resetSound.volume = 0.7;
+
 // Paint configuration
 const maxVisualDrops = 2;
 
@@ -407,6 +411,10 @@ clearButton.addEventListener("click", function () {
 
 
 resetButton.addEventListener("click", function () {
+    resetSound.currentTime = 0;
+    resetSound.play().catch(error => {
+        console.warn("Unable to play reset sound:", error);
+    });
     createDishes(currentTemplate);
     clearButton.click();
 });
