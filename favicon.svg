@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <title>Griffin's Color Lab</title>
+  <g fill="#E7F4FA" stroke="#435E70" stroke-width="5" stroke-linejoin="round">
+    <path d="M27 36 V52 L6 84 Q1 96 15 96 H62 Q76 96 71 84 L50 52 V36Z"/>
+    <rect x="23" y="30" width="31" height="8" rx="4"/>
+  </g>
+  <path fill="#0BA8F2" d="M25 64 Q32 60 39 64 T52 64 L66 86 Q69 91 61 91 H16 Q8 91 11 86Z"/>
+  <path d="M33 44V52 M29 60L17 80" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#C1F2FF">
+    <circle cx="33" cy="74" r="3"/>
+    <circle cx="46" cy="82" r="5"/>
+  </g>
+  <path fill="#FFD966" stroke="#D6A92E" stroke-width="1.5" d="M75 31L79 43L91 47L79 51L75 63L71 51L59 47L71 43Z"/>
+  <g>
+    <circle cx="29" cy="21" r="5" fill="#FF0040"/>
+    <circle cx="38" cy="13" r="5" fill="#FF8500"/>
+    <circle cx="48" cy="8" r="5" fill="#FFD700"/>
+    <circle cx="59" cy="6" r="5" fill="#24B844"/>
+    <circle cx="70" cy="7" r="5" fill="#007FFF"/>
+    <circle cx="81" cy="11" r="5" fill="#9932CC"/>
+    <circle cx="91" cy="18" r="5" fill="#FF69B4"/>
+  </g>
+</svg>
