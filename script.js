@@ -557,3 +557,11 @@ createRainbowTitle();
 createTemplateButtons();
 createDishes(currentTemplate);
 updatePipette();
+
+// Register service worker for offline play
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./service-worker.js")
+        .catch(error => {
+            console.error("Offline setup failed:", error);
+        });
+}
