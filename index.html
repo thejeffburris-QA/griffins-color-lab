@@ -6,34 +6,245 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Griffin's Color Lab</title>
     <link rel="stylesheet" href="main.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-icon-167.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#EAF4FA">
+    <meta name="apple-mobile-web-app-title" content="Color Lab">
     <script src="spectral.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 
 <body>
-    <h1>Griffin's Color Lab</h1>
-    <p>Let's play with colors!</p>
-    <button data-count="5">5 Dishes</button>
-    <button data-count="10">10 Dishes</button>
-    <button data-count="15">15 Dishes</button>
-    <button data-count="20">20 Dishes</button>
-    <div id="dish-container"></div>
-    <p id="drop-counter">Drops added: 0</p>
+    <header id="lab-header">
+        <svg id="lab-logo" viewBox="0 0 100 100" aria-hidden="true">
 
-    <button data-color="red">Red</button>
-    <button data-color="orange">Orange</button>
-    <button data-color="yellow">Yellow</button>
-    <button data-color="green">Green</button>
-    <button data-color="blue">Blue</button>
-    <button data-color="indigo">Indigo</button>
-    <button data-color="violet">Violet</button>
-    <button data-color="cyan">Cyan</button>
-    <button data-color="magenta">Magenta</button>
-    <button data-color="brown">Brown</button>
-    <button data-color="black">Black</button>
-    <button data-color="white">White</button>
-    <button data-color="grey">Gray</button>
-    <button id="clear-selection">X</button>
+            <!-- Flask glass -->
+            <path class="beaker-glass" d="M22 34
+               L22 52
+               L5 84
+               Q0 95 13 95
+               H53
+               Q66 95 61 84
+               L44 52
+               L44 34 Z" />
+
+            <!-- Blue liquid -->
+            <path class="flask-liquid" d="M19 65
+               Q26 61 33 65
+               Q40 69 47 65
+               L58 85
+               Q61 92 53 92
+               H13
+               Q5 92 8 85 Z" />
+
+            <!-- Glass rim -->
+            <rect class="flask-rim" x="19" y="30" width="28" height="6" rx="3" />
+
+            <!-- Glass reflection -->
+            <path class="beaker-highlight" d="M27 40 L27 51
+               M23 58 L11 81" />
+
+            <!-- Bubbles inside liquid -->
+            <circle class="rinse-bubble" cx="25" cy="76" r="3" />
+            <circle class="rinse-bubble" cx="39" cy="84" r="4" />
+            <circle class="rinse-bubble" cx="45" cy="73" r="2" />
+
+            <!-- Rainbow bubbles -->
+            <g class="rainbow-bubbles">
+                <circle cx="33" cy="23" r="3.5" fill="#FF0040" />
+                <circle cx="41" cy="16" r="4" fill="#FF8500" />
+                <circle cx="51" cy="11" r="4" fill="#FFD700" />
+                <circle cx="61" cy="8" r="4.5" fill="#24B844" />
+                <circle cx="72" cy="6" r="4.5" fill="#007FFF" />
+                <circle cx="83" cy="6" r="4.5" fill="#9932CC" />
+                <circle cx="94" cy="8" r="5" fill="#FF69B4" />
+            </g>
+
+            <!-- Bubble reflections -->
+            <g class="flask-bubble-highlights">
+                <circle cx="32" cy="22" r="1" />
+                <circle cx="40" cy="15" r="1.2" />
+                <circle cx="50" cy="10" r="1.2" />
+                <circle cx="60" cy="7" r="1.3" />
+                <circle cx="71" cy="5" r="1.3" />
+                <circle cx="82" cy="5" r="1.3" />
+                <circle cx="93" cy="7" r="1.5" />
+            </g>
+
+            <!-- Golden sparkle -->
+            <path class="rinse-sparkle" d="M56 37
+               L58 44
+               L65 46
+               L58 48
+               L56 55
+               L54 48
+               L47 46
+               L54 44 Z" />
+
+        </svg>
+
+        <div id="lab-heading">
+            <h1 id="lab-title">
+                <span id="scientist-name">Griffin</span>'s
+                <span class="rainbow-title">Color Lab</span>
+            </h1>
+
+            <p>Let's play with colors!</p>
+        </div>
+        <button id="sound-toggle" aria-label="Sound" aria-pressed="false">
+
+            <svg class="sound-icon" viewBox="0 0 64 64" aria-hidden="true">
+
+                <!-- Speaker -->
+                <path class="speaker-body" d="M8 24
+               H19
+               L33 12
+               V52
+               L19 40
+               H8 Z" />
+
+                <!-- Sound waves -->
+                <g id="sound-waves">
+                    <path d="M40 23 Q49 32 40 41" />
+                    <path d="M47 16 Q63 32 47 48" />
+                </g>
+
+                <!-- Muted indicator -->
+                <g id="sound-muted">
+                    <path d="M42 24 L56 40" />
+                    <path d="M56 24 L42 40" />
+                </g>
+
+            </svg>
+        </button>
+    </header>
+    <div id="lab-layout">
+        <div id="toolbar">
+            <button id="open-templates">Choose Layout</button>
+        </div>
+        <div id="workspace">
+            <div id="dish-container"></div>
+            <p id="drop-counter">Drops added: 0</p>
+        </div>
+        <div id="paint-station">
+            <svg id="pipette" viewBox="0 0 180 104" role="img" aria-label="No paint selected">
+
+                <g transform="rotate(-24 90 46)">
+
+                    <!-- Glass tube -->
+                    <path class="pipette-glass" d="M42 31 H124 V61 H42
+               Q35 61 30 54 L22 49
+               Q19 46 22 43 L30 38
+               Q35 31 42 31Z" />
+
+                    <!-- Liquid reservoir -->
+                    <path id="selected-paint" d="M43 36 H118 V56 H43
+               Q37 56 33 51 L26 46 L33 41
+               Q37 36 43 36Z" />
+
+                    <!-- Glass highlight -->
+                    <path class="pipette-highlight" d="M44 34 H112" />
+
+                    <!-- Rubber bulb -->
+                    <path class="pipette-bulb" d="M120 32 H132 Q139 26 148 28
+               C160 28 166 36 166 46
+               C166 56 160 64 148 64
+               Q139 66 132 60 H120Z" />
+
+                    <!-- Bulb highlight -->
+                    <path class="bulb-highlight" d="M140 35 Q151 29 157 39" />
+
+                </g>
+
+                <!-- Hanging paint droplet -->
+                <path id="pipette-drop" d="M27 77 C25 82 20 85 20 90
+           C20 95 23 98 27 98
+           C31 98 34 95 34 90
+           C34 85 29 82 27 77Z" />
+
+            </svg>
+
+            <div id="paint-palette">
+                <button data-color="red">Red</button>
+                <button data-color="yellow">Yellow</button>
+                <button data-color="blue">Blue</button>
+                <button data-color="black">Black</button>
+                <button data-color="white">White</button>
+                <button id="clear-selection" aria-label="Rinse pipette">
+                    <svg class="rinse-cup" viewBox="0 0 80 90" aria-hidden="true">
+
+                        <!-- Glass cup -->
+                        <path class="beaker-glass" d="M10 16 H70 L64 73
+               Q63 82 54 82 H26
+               Q17 82 16 73 Z" />
+
+                        <!-- Water -->
+                        <path class="rinse-water" d="M16 36 Q27 30 40 36
+               Q53 42 64 36 L60 73
+               Q59 78 54 78 H26
+               Q21 78 20 73 Z" />
+
+                        <!-- Glass rim -->
+                        <path class="beaker-rim" d="M8 16 H72" />
+
+                        <!-- Glass reflection -->
+                        <path class="beaker-highlight" d="M19 22 L24 65" />
+
+                        <!-- Bubbles -->
+                        <circle class="rinse-bubble" cx="34" cy="60" r="5" />
+                        <circle class="rinse-bubble" cx="48" cy="48" r="4" />
+                        <circle class="rinse-bubble" cx="45" cy="68" r="3" />
+
+                        <!-- Sparkle -->
+                        <path class="rinse-sparkle" d="M57 1 L60 10 L69 13
+               L60 16 L57 25 L54 16
+               L45 13 L54 10 Z" />
+
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    <dialog id="template-menu">
+        <h2>Choose a Layout</h2>
+
+        <div id="template-options"></div>
+
+        <button id="close-templates">Cancel</button>
+    </dialog>
+    <footer>
+        <button id="reset-lab">Back to the Beginning!</button>
+    </footer>
+    <template id="beaker-template">
+        <svg class="paint-beaker" viewBox="0 0 80 90" aria-hidden="true">
+
+            <!-- Glass body and pouring spout -->
+            <path class="beaker-glass" d="M12 8 H62 L72 4 L65 16
+               V72 Q65 82 55 82
+               H22 Q12 82 12 72 Z" />
+
+            <!-- Paint -->
+            <path class="beaker-liquid" d="M16 27 Q38 31 61 27
+               V72 Q61 78 55 78
+               H22 Q16 78 16 72 Z" />
+
+            <!-- Measurement markings -->
+            <path class="beaker-markings" d="M45 35 H59
+               M50 44 H59
+               M45 53 H59
+               M50 62 H59
+               M45 71 H59" />
+
+            <!-- Glass reflection -->
+            <path class="beaker-highlight" d="M20 15 V65" />
+
+            <!-- Glass rim -->
+            <path class="beaker-rim" d="M10 8 H62 L72 4" />
+
+        </svg>
+    </template>
 </body>
 
 </html>
